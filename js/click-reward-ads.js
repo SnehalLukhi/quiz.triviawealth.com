@@ -132,7 +132,7 @@
 
   function getRewardUnit() {
     if (window.adUnits && window.adUnits.reward) return window.adUnits.reward;
-    return "/23371784599/quiz.triviawealth.com_reward";
+    return "/23395801516/triviawealth.com_reward";
   }
 
   function isRewardSupported() {

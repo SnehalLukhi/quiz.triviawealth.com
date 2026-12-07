@@ -24,7 +24,7 @@
     enabled: true,
     mobileOnly: true,
     mobileMaxWidth: 768,
-    adUnitPath: (window.adUnits && window.adUnits.interstitial) || "/23371784599/quiz.triviawealth.com_inter",
+    adUnitPath: (window.adUnits && window.adUnits.interstitial) || "/23395801516/triviawealth.com_inter",
     sizes: (window.adUnits && window.adUnits.interstitialSizes) || DEFAULT_SIZES,
     // Viewport se bade sizes request se hata do (480x320 ko 360px phone par koi jagah nahi).
     // false karo to poori list hamesha jaayegi.

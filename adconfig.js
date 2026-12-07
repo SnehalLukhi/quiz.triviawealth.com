@@ -48,10 +48,10 @@ window.adUnits = {
  * =====================================================
  *
  * window.adUnits = {
- *   slot1:             '/23371784599/otherdomain.com_d1',
- *   slot2:             '/23371784599/otherdomain.com_d2',
- *   reward:            '/23371784599/otherdomain.com_reward',
- *   interstitial:      '/23371784599/otherdomain.com_inter',
+ *   slot1:             '/23395801516/otherdomain.com_d1',
+ *   slot2:             '/23395801516/otherdomain.com_d2',
+ *   reward:            '/23395801516/otherdomain.com_reward',
+ *   interstitial:      '/23395801516/otherdomain.com_inter',
  *   interstitialSizes: [[300, 250], [336, 280], [320, 480], 'fluid'],
  *   bannerSizes:       [[300, 250], [320, 300], [250, 250], [300, 280], [300, 100]],
  * };

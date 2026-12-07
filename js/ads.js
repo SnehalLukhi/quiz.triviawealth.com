@@ -49,7 +49,7 @@
 
             // Define ad slots with proper sizes
             adSlot1 = googletag.defineSlot(
-              '/23371784599/quiz.triviawealth.com_d1',
+              '/23395801516/triviawealth.com_d1',
               [[300, 250],[336, 280],[160, 600]],
               'ad-slot-1'
             );
@@ -59,7 +59,7 @@
             }
 
             adSlot2 = googletag.defineSlot(
-              '/23371784599/quiz.triviawealth.com_d2',
+              '/23395801516/triviawealth.com_d2',
               [[300, 250],[336, 280], [320, 100], [300, 50], , [320, 50]],
               'ad-slot-2'
             );

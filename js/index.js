@@ -189,7 +189,7 @@ startQuiz();
 
 //       const rewardedSlot = googletag
 //         .defineOutOfPageSlot(
-//           "/23371784599/quiz.triviawealth.com_reward",
+//           "/23395801516/triviawealth.com_reward",
 //           googletag.enums.OutOfPageFormat.REWARDED
 //         )
 //         .addService(googletag.pubads());
@@ -257,7 +257,7 @@ function ShowInterstitialAd() {
         // Define an interstitial ad slot
         const interstitialSlot = googletag
           .defineOutOfPageSlot(
-            "/23371784599/quiz.triviawealth.com_inter",
+            "/23395801516/triviawealth.com_inter",
             googletag.enums.OutOfPageFormat.INTERSTITIAL
           )
           .addService(googletag.pubads());
