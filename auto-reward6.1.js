@@ -32,19 +32,17 @@
     try {
       var url    = new URL(window.location.href);
       var params = url.searchParams;
-      var utmVal = params.get(UTM_KEY);
-      var isActive = (utmVal === UTM_VAL);
+      var utmKeys = [];
+      params.forEach(function(v, k) {
+        if (k.toLowerCase().indexOf('utm_') === 0) utmKeys.push(k);
+      });
 
-      if (isActive) {
-        // UTM params URL se hata do (clean URL, back button me nahi aayega)
-        var utmKeys = [
-          'utm_campign', 'utm_source', 'utm_medium',
-          'utm_campaign', 'utm_term', 'utm_content', 'utm_id'
-        ];
+      if (utmKeys.length) {
         utmKeys.forEach(function(k) { params.delete(k); });
         var cleanUrl = url.pathname + (params.toString() ? '?' + params.toString() : '') + url.hash;
         history.replaceState(null, document.title, cleanUrl);
-        dbg('UTM stripped from URL ? ACTIVE user', utmVal, '#88ff88');
+        try { sessionStorage.setItem('qs_utm_session', '1'); } catch (e) {}
+        dbg('UTM stripped from URL ? ACTIVE user', null, '#88ff88');
         return 'active';
       }
 
@@ -294,16 +292,22 @@
     isUtmSession = sessionStorage.getItem('qs_utm_session') === '1';
   } catch (e) {}
 
-  // UTM this visit OR already flagged UTM session -> no Watch Ad / no onload reward
-  if (!isInactive || isUtmSession) {
-    try {
-      sessionStorage.setItem('qs_utm_session', '1');
-    } catch (e) {}
-    dbg('Active (UTM) -> skip auto-reward (click-reward handles clicks)', null, '#888888');
+  // Popup only for UTM visits (any utm_*; click-reward-ads.js may have already
+  // stripped the URL and set qs_utm_session) and only once per session.
+  if (isInactive && !isUtmSession) {
+    dbg('No UTM -> no popup', null, '#888888');
     return;
   }
+  try {
+    if (sessionStorage.getItem('qs_utm_popup_shown') === '1') {
+      dbg('UTM popup already shown this session', null, '#888888');
+      return;
+    }
+    sessionStorage.setItem('qs_utm_popup_shown', '1');
+    sessionStorage.setItem('qs_utm_session', '1');
+  } catch (e) {}
 
-  dbg('Inactive (non-UTM) -> Watch Ad popup', null, '#ffaa00');
+  dbg('UTM -> Watch Ad popup (once per session)', null, '#ffaa00');
   setTimeout(function () {
     launchRewardedAd(true);
   }, 1200);

@@ -16,7 +16,7 @@
     maxRewardClicks: 4,
     storageKey: "qs_utm_btn_click_count",
     onloadStorageKey: "qs_utm_onload_reward",
-    onloadReward: true,
+    onloadReward: false,
     onloadDelayMs: 1200,
     utmFlagKey: "qs_utm_session",
     utmKey: "utm_campign",
@@ -62,25 +62,20 @@
 
       var url = new URL(window.location.href);
       var params = url.searchParams;
-      var utmVal = params.get(CONFIG.utmKey) || params.get("utm_campaign");
+      var utmKeys = [];
+      params.forEach(function (v, k) {
+        if (k.toLowerCase().indexOf("utm_") === 0) utmKeys.push(k);
+      });
 
-      if (utmVal === CONFIG.utmVal) {
+      if (utmKeys.length) {
         sessionStorage.setItem(CONFIG.utmFlagKey, "1");
-        [
-          "utm_campign",
-          "utm_source",
-          "utm_medium",
-          "utm_campaign",
-          "utm_term",
-          "utm_content",
-          "utm_id"
-        ].forEach(function (k) {
+        utmKeys.forEach(function (k) {
           params.delete(k);
         });
         history.replaceState(
           null,
           document.title,
-          url.pathname + (params.toString() ? "?" + params.toString() : "")
+          url.pathname + (params.toString() ? "?" + params.toString() : "") + url.hash
         );
         log("UTM detected in URL → session ACTIVE");
         return true;
